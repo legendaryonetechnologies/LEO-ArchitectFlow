@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #f3f2ee;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eceae4;
+  --bg-surface-elevated: #faf9f6;
+  --border-line: #dad7ce;
+  --border-line-strong: #c2beb2;
+  --text-ink: #1f2321;
+  --text-secondary: #4a504c;
+  --text-muted: #6e7570;
+
+  --sage-primary: #4f6b5b;
+  --sage-hover: #3f5749;
+  --sage-soft: #e5ece7;
+  --sage-border: #b8c9be;
+  --sage-text: #2f4639;
+
+  --charcoal-primary: #262a28;
+  --charcoal-soft: #3a403d;
+
+  --sidebar-bg: #222624;
+  --sidebar-ink: #f1f0ec;
+  --sidebar-muted: #9fa7a2;
+  --sidebar-hover: #2d322f;
+  --sidebar-active: #3c5145;
+  --sidebar-border: #323734;
+}
+
+.dark {
+  --bg-canvas: #161817;
+  --bg-surface: #1e211f;
+  --bg-surface-alt: #252927;
+  --bg-surface-elevated: #282c2a;
+  --border-line: #313633;
+  --border-line-strong: #434a46;
+  --text-ink: #ecebe6;
+  --text-secondary: #b7beb9;
+  --text-muted: #8b938e;
+
+  --sage-primary: #6e947e;
+  --sage-hover: #80a690;
+  --sage-soft: #223028;
+  --sage-border: #3c5747;
+  --sage-text: #a7cbb6;
+
+  --charcoal-primary: #e4e3de;
+  --charcoal-soft: #2e3330;
+
+  --sidebar-bg: #121413;
+  --sidebar-ink: #ecebe6;
+  --sidebar-muted: #8d9590;
+  --sidebar-hover: #1d201f;
+  --sidebar-active: #2a3c32;
+  --sidebar-border: #252927;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-line);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+  }
+}
+
+/* Subtle architectural blueprint grid background utility */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(79, 107, 91, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(79, 107, 91, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(167, 203, 182, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 203, 182, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-line-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Print layout for architectural reports, site observations & fee invoices */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body,
+  #root {
+    height: auto !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .print-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
